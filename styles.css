@@ -1,3 +1,10 @@
+:root {
+    --primary-color: blue;
+    --secondary-color: lightskyblue;
+    --border-color: silver;
+    --header-color: red;
+}
+
 *, 
 ::before,
 ::after {
@@ -21,7 +28,7 @@ body {
     margin: 0 auto;
     font-size: 1.6rem;
     height: 100vh;
-    background-color: blue;
+    background-color: var(--primary-color);
 
     padding: 0 1rem 1rem;
 }
@@ -62,7 +69,7 @@ h1 {
     width: 25%;
     border: 5px solid silver;
     /* margin: 0 0.5rem; */
-    background-color: red;
+    background-color: var(--header-color);
 }
 
 .questions-board {
@@ -72,10 +79,29 @@ h1 {
     grid-template-rows: 1fr 1fr 1fr 1fr;
     row-gap: 1rem;
     column-gap: 1rem;
-/*     background-color: red;
- */}
+}
 
 .question {
-    border: 5px solid silver;
-    background-color: lightskyblue;
+    border: 5px solid var(--border-color);
+    background-color: var(--secondary-color);
+}
+
+.question:hover {
+    cursor: pointer;
+    user-select: none;
+}
+
+#question-dialog {
+    height: 90%;
+    width: 90%;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--primary-color);
+    border: 5px solid var(--border-color);
+}
+
+#question-dialog::backdrop {
+    backdrop-filter: blur(5px);
 }
