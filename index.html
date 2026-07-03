@@ -19,6 +19,7 @@
                     <div class="header">fourth category</div>
                 </div>
                 <div class="questions-board">
+                    <div class="question">Q0</div>
                     <div class="question">Q1</div>
                     <div class="question">Q2</div>
                     <div class="question">Q3</div>
@@ -27,18 +28,34 @@
                     <div class="question">Q6</div>
                     <div class="question">Q7</div>
                     <div class="question">Q8</div>
-                    <div class="question">Q1</div>
-                    <div class="question">Q2</div>
-                    <div class="question">Q3</div>
-                    <div class="question">Q4</div>
-                    <div class="question">Q5</div>
-                    <div class="question">Q6</div>
-                    <div class="question">Q7</div>
-                    <div class="question">Q8</div>
+                    <div class="question">Q9</div>
+                    <div class="question">Q10</div>
+                    <div class="question">Q11</div>
+                    <div class="question">Q12</div>
+                    <div class="question">Q13</div>
+                    <div class="question">Q14</div>
+                    <div class="question">Q15</div>
+
                 </div>
                 <dialog id="question-dialog" closedby="any">
-                    <p>dialog test</p>
-                    <button command="close" commandfor="question-dialog">Close</button>
+                    <p id="question-text">dialog test</p>
+                    <p id="question-points">100</p>
+                    <div class="divider"></div>
+                    <div id="answers-section">
+                        <div class="answer">
+                            <p class="answer-text">answer 1</p>
+                        </div>
+                        <div class="answer">
+                            <p class="answer-text">answer 2</p>
+                        </div>
+                        <div class="answer">
+                            <p class="answer-text">answer 3</p>
+                        </div>
+                        <div class="answer">
+                            <p class="answer-text">answer 4</p>
+                        </div>
+                    </div>
+                    <button id="close-dialog-btn" command="close" commandfor="question-dialog">Close</button>
                 </dialog>
             </div>
         </div>
