@@ -1,6 +1,0 @@
-question: Question Number 15,
-points: 130,
-answer1: A,
-answer2: B,
-answer3: C,
-answer4: D

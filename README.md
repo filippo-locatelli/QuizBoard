@@ -4,9 +4,8 @@ go to https://raw.githack.com/filippo-locatelli/QuizBoard/98d08001534e45aa2fc960
 
 TODO:
 
-- add categories
 - choose correct answer
-- add point system and points displayed before opening question
-- variable number of quesstions
+- add point system
+- fix grid for different number of questions
 - change color palette
 - different display for smaller screens
