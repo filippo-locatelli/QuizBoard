@@ -2,7 +2,7 @@ categories: cat A, cat B, cat C, cat D;
 
 question: Question Number 1,
 points: 120,
-answer1: A,
+answer1: my answer is: A (<-),
 answer2: B,
 answer3: C,
 answer4: D;

@@ -9,20 +9,20 @@ const answerTexts = document.querySelectorAll(".answer-text");
 let originalText = "";
 let categories = "";
 let questions = "";
+let correctAnswer = 100;
 
 questionCells.forEach((q, i) => 
     q.addEventListener("click", () => displayQuestion(i))    
 );
 
-answerCells.forEach(a => 
-    a.addEventListener("click", () => dialog.close())
+answerCells.forEach((a,i) => 
+    a.addEventListener("click", () => checkAnswer(a,i))
 );
 
 window.addEventListener("load", async () => {
     try {
         originalText = await openFile();
-        [categories, ...questions] = originalText.split(";");
-        console.log(questions);
+        [categories, ...questions] = originalText.split(";\r\n");
         displayCategories();
         displayPoints();
     } catch (e) {
@@ -43,29 +43,47 @@ function displayCategories() {
 }
 
 function displayPoints() {
-    console.log(questions.length);
     questionCells.forEach((c, i) => {
         if (i >= questions.length - 1) {
             c.style.display = "none";
         } else {
-            const p = questions[i].split(",\r\n").map(line => line.split(": ")[1])[1];
+            const p = questions[i].split(",\r\n")[1].replace(`points: `, "");
             c.textContent = "$ " + p;  
         }
- 
     });
 }
 
 function displayQuestion(i) {
+    answerCells.forEach(a => {
+        a.classList.remove("correct");
+        a.classList.remove("incorrect");
+        correctAnswer = 100;
+    })
     dialog.showModal(); 
     manageQuestion(questions[i]);
 }
 
 function manageQuestion(text) {
     const [question, points, ...ans] = 
-            text.split(",\r\n").map(line => line.split(": ")[1]);
-    questionText.textContent = question;
-    questionPoints.textContent = `points: ${points}`;
-    answerTexts.forEach((a,i) => a.textContent = ans[i]);
+            text.split(",\r\n")/* .map(line => line.split(": ")[1]) */;
+    questionText.textContent = question.replace("question: ", "");
+    questionPoints.textContent = points;
+    answerTexts.forEach((a,i) => {
+        if(ans[i].includes("(<-)")){
+            correctAnswer = i;
+            ans[i] = ans[i].replace("(<-)", "");
+            console.log(ans[i]);
+        }
+        a.textContent = ans[i].replace(`answer${i+1}: `, "");     
+    });
+}
+
+function checkAnswer (d, i) {
+    if (correctAnswer === i) {
+        d.classList.add("correct")
+    } else {
+        d.classList.add("incorrect")
+    }
 }
 
 

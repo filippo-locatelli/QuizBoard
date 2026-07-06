@@ -1,8 +1,9 @@
 :root {
-    --primary-color: blue;
-    --secondary-color: lightskyblue;
-    --border-color: silver;
-    --header-color: red;
+    --primary-color: #1d3557;
+    --secondary-color: #457b9d;
+    --border-color: #f1faee;
+    --font-color: #f1faee;
+    --header-color: #e63946;
 }
 
 *, 
@@ -11,6 +12,8 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    color: var(--font-color);
+    font-weight: 500;
     /* border: 2px solid black; */
 }
 
@@ -170,3 +173,10 @@ h1 {
     font-size: 2rem;
 }
 
+.correct {
+    background-color: greenyellow;
+}
+
+.incorrect {
+    background-color: orangered;
+}
